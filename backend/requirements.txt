@@ -3,13 +3,24 @@ fastapi==0.115.6
 uvicorn[standard]==0.34.0
 pydantic==2.10.5
 pydantic-settings==2.7.1
+email-validator==2.2.0
 sqlalchemy[asyncio]==2.0.37
 psycopg[binary]==3.2.4
 alembic==1.14.1
 python-dotenv==1.0.1
 python-multipart==0.0.20
+argon2-cffi==23.1.0
+pyjwt==2.10.1
 
-# Testing
+cryptography==51.0.1
+APScheduler==3.11.3
+tzdata>=2025.1
+espeakng-loader==0.2.4
+moviepy==2.2.1
+numpy>=1.25,<3
+pillow>=10,<12
+imageio-ffmpeg==0.8.2
+google-auth[requests]==2.63.5
 pytest==8.3.4
 pytest-asyncio==0.25.2
 httpx==0.28.1

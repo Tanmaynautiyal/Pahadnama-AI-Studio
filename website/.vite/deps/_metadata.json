@@ -1,0 +1,82 @@
+{
+  "hash": "49b8d8d2",
+  "configHash": "5c30d445",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "194c7179",
+  "optimized": {
+    "class-variance-authority": {
+      "src": "../../../frontend/node_modules/class-variance-authority/dist/index.mjs",
+      "file": "class-variance-authority.js",
+      "fileHash": "b5855764",
+      "needsInterop": false
+    },
+    "clsx": {
+      "src": "../../../frontend/node_modules/clsx/dist/clsx.mjs",
+      "file": "clsx.js",
+      "fileHash": "3b533e0c",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../../frontend/node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "e90c68e6",
+      "needsInterop": false
+    },
+    "react-dom": {
+      "src": "../../../frontend/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "8d34f722",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../../frontend/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "6de8ac48",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../../frontend/node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "fd1a7db4",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../../frontend/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "fad2784c",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../frontend/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "6ea6e12f",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../../frontend/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "0a45d9f0",
+      "needsInterop": true
+    },
+    "tailwind-merge": {
+      "src": "../../../frontend/node_modules/tailwind-merge/dist/bundle-cjs.js",
+      "file": "tailwind-merge.js",
+      "fileHash": "954e2da7",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "react-CMum_NdB": {
+      "file": "react-CMum_NdB.js",
+      "isDynamicEntry": false
+    },
+    "react-dom-DOTDqbqz": {
+      "file": "react-dom-DOTDqbqz.js",
+      "isDynamicEntry": false
+    },
+    "rolldown-runtime-nwr4M8im": {
+      "file": "rolldown-runtime-nwr4M8im.js",
+      "isDynamicEntry": false
+    }
+  }
+}

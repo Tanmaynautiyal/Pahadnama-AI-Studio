@@ -1,29 +1,30 @@
-# Pahadnama AI Studio
+# Wandering Uttarakhand AI Studio & Pahadnama
 
-AI-powered studio for the Wandering Uttarakhand project.
+Semi-automated AI content creation studio and public-facing Himalayan journal for **Wandering Uttarakhand**.
 
 ## Stack
 
 | Layer    | Tech                                          |
 |----------|-----------------------------------------------|
-| Frontend | React 19 + Vite + TypeScript                  |
+| Studio   | React 19 + Vite + TypeScript (`frontend/`)    |
+| Public   | React 19 + Vite + TypeScript (`website/`)     |
 | Backend  | FastAPI (Python 3.12), SQLAlchemy 2.0 (async) |
 | Database | PostgreSQL 17                                 |
 
-## Project structure
+## Project Structure
 
 ```
 backend/
+  alembic/        # Database migrations (0001_initial .. 0006_journal)
   app/
     api/routes/   # HTTP route modules (thin controllers)
-    core/         # config, database, logging
+    core/         # config, database, security, logging, rate limiting
     models/       # SQLAlchemy ORM models
     schemas/      # Pydantic request/response schemas
-    services/     # business logic (no HTTP concerns)
-    main.py       # FastAPI app factory
+    services/     # business logic (AI providers, stock, TTS, render, analytics, journal)
   tests/          # pytest suite
-  venv/           # Python virtual environment (not committed)
-frontend/         # React + Vite + TypeScript app
+frontend/         # Wandering Uttarakhand AI Studio (port 5173)
+website/          # Public Pahadnama Journal website (port 5174)
 ```
 
 ## Prerequisites
@@ -31,34 +32,48 @@ frontend/         # React + Vite + TypeScript app
 - Python 3.12+
 - Node.js 20+ (with npm)
 - PostgreSQL 17
-- FFmpeg (for media processing features)
+- FFmpeg (bundled via `imageio-ffmpeg` or set `FFMPEG_PATH`)
 
 ## Setup
 
-### Backend
+### 1. Environment
+
+Copy `.env.example` to `backend/.env` and configure `DATABASE_URL`, `SECRET_KEY`, and `AI_ENCRYPTION_KEY`. Never commit `backend/.env`.
+
+### 2. Backend
 
 ```powershell
 cd backend
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy ..\.env.example .env   # then edit values
-uvicorn app.main:app --reload --port 8000
+alembic upgrade head
+python run.py
 ```
 
-- API docs: http://localhost:8000/docs
-- Health check: http://localhost:8000/api/v1/health
+- API docs: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/api/v1/health
 
-### Frontend
+### 3. Frontends
 
 ```powershell
 cd frontend
-npm install
-npm run dev
+npm ci
+npm run dev         # AI Studio on http://localhost:5173
+npm run dev:public  # Public Pahadnama website on http://localhost:5174
 ```
 
-- App: http://localhost:5173
+## Testing & Linting
 
-### Environment
+```powershell
+# Backend (requires a dedicated PostgreSQL database named tests...)
+cd backend
+.\venv\Scripts\python.exe -m ruff check app tests
+.\venv\Scripts\python.exe -m pytest
 
-Copy `.env.example` to `backend/.env` and fill in values. Never commit `.env`.
+# Frontends
+cd frontend
+npm run lint
+npm run build
+npm run build:public
+```

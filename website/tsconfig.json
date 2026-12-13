@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "useDefineForClassFields": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@studio-ui/*": ["../frontend/src/components/ui/*"],
+      "@/lib/utils": ["../frontend/src/lib/utils.ts"],
+      "react": ["../frontend/node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["../frontend/node_modules/@types/react/jsx-runtime.d.ts"],
+      "react-dom": ["../frontend/node_modules/@types/react-dom/index.d.ts"],
+      "react-dom/client": ["../frontend/node_modules/@types/react-dom/client.d.ts"],
+      "react-router-dom": ["../frontend/node_modules/react-router-dom"],
+      "lucide-react": ["../frontend/node_modules/lucide-react"],
+      "class-variance-authority": ["../frontend/node_modules/class-variance-authority"],
+      "clsx": ["../frontend/node_modules/clsx"],
+      "tailwind-merge": ["../frontend/node_modules/tailwind-merge"]
+    },
+    "typeRoots": ["../frontend/node_modules/@types"]
+  },
+  "include": ["src"]
+}

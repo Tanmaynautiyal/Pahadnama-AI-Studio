@@ -1,111 +1,227 @@
+@import "tailwindcss";
+
+/*
+ * Pahadnama design system — Himalayan palette.
+ * Forest green, sage, ivory, charcoal, subtle gold. Tokens are the single
+ * source of truth; components never hardcode colors.
+ */
+
+@theme {
+  /* Typography */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Brand — forest greens */
+  --color-forest-50: #f2f7f3;
+  --color-forest-100: #e0ece2;
+  --color-forest-200: #c2d9c7;
+  --color-forest-300: #97bfa1;
+  --color-forest-400: #699f77;
+  --color-forest-500: #48805a;
+  --color-forest-600: #356746;
+  --color-forest-700: #2b523a;
+  --color-forest-800: #244230;
+  --color-forest-900: #1e3729;
+  --color-forest-950: #0f2018;
+
+  /* Sage — muted support */
+  --color-sage-50: #f6f7f4;
+  --color-sage-100: #e8eae2;
+  --color-sage-200: #d3d7c8;
+  --color-sage-300: #b5bca6;
+  --color-sage-400: #969e83;
+  --color-sage-500: #7c8469;
+  --color-sage-600: #636a54;
+  --color-sage-700: #4f5545;
+  --color-sage-800: #41473a;
+  --color-sage-900: #373c31;
+  --color-sage-950: #1d2019;
+
+  /* Ivory — warm light background */
+  --color-ivory-50: #fbfaf7;
+  --color-ivory-100: #f5f2ec;
+  --color-ivory-200: #eae4d9;
+  --color-ivory-300: #dbd1bf;
+
+  /* Charcoal — dark surfaces */
+  --color-charcoal-50: #f6f6f5;
+  --color-charcoal-100: #e7e7e5;
+  --color-charcoal-200: #d0d0cd;
+  --color-charcoal-300: #b0b0ab;
+  --color-charcoal-400: #88887f;
+  --color-charcoal-500: #6b6b62;
+  --color-charcoal-600: #54544d;
+  --color-charcoal-700: #444440;
+  --color-charcoal-800: #2c2c29;
+  --color-charcoal-900: #1e1e1c;
+  --color-charcoal-950: #141413;
+
+  /* Gold — restrained accent */
+  --color-gold-300: #e3c987;
+  --color-gold-400: #d4af5f;
+  --color-gold-500: #c39a40;
+  --color-gold-600: #a67e2e;
+
+  /* Status */
+  --color-status-error: #b3492f;
+  --color-status-success: #3d7a50;
+  --color-status-warning: #b98a2f;
+  --color-status-info: #4a6d8c;
+}
+
+/*
+ * Semantic tokens (shadcn-style) — light theme.
+ * Components reference these via bg-background, text-foreground, etc.
+ */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --background: var(--color-ivory-50);
+  --background-subtle: var(--color-ivory-100);
+  --foreground: var(--color-charcoal-900);
+  --muted: var(--color-sage-100);
+  --muted-foreground: var(--color-sage-700);
+  --card: #ffffff;
+  --card-foreground: var(--color-charcoal-900);
+  --border: var(--color-sage-200);
+  --input: var(--color-sage-200);
+  --ring: var(--color-forest-500);
+  --primary: var(--color-forest-700);
+  --primary-foreground: var(--color-ivory-50);
+  --primary-hover: var(--color-forest-800);
+  --secondary: var(--color-sage-100);
+  --secondary-foreground: var(--color-forest-900);
+  --accent: var(--color-sage-100);
+  --accent-foreground: var(--color-forest-900);
+  --gold: var(--color-gold-500);
+  --gold-foreground: #ffffff;
+  --destructive: var(--color-status-error);
+  --success: var(--color-status-success);
+  --warning: var(--color-status-warning);
+  --info: var(--color-status-info);
+  --sidebar: var(--color-forest-950);
+  --sidebar-foreground: var(--color-sage-200);
+  --radius: 0.5rem;
+  color-scheme: light;
 }
 
+/*
+ * Dark theme — charcoal surfaces, forest tint. Class-based so the toggle
+ * wins over the OS preference; [data-theme="light"] pins light.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  :root:not([data-theme="light"]) {
+    --background: var(--color-charcoal-950);
+    --background-subtle: var(--color-charcoal-900);
+    --foreground: var(--color-ivory-100);
+    --muted: var(--color-charcoal-800);
+    --muted-foreground: var(--color-charcoal-300);
+    --card: var(--color-charcoal-900);
+    --card-foreground: var(--color-ivory-100);
+    --border: var(--color-charcoal-700);
+    --input: var(--color-charcoal-700);
+    --ring: var(--color-forest-400);
+    --primary: var(--color-forest-400);
+    --primary-foreground: var(--color-forest-950);
+    --primary-hover: var(--color-forest-300);
+    --secondary: var(--color-charcoal-800);
+    --secondary-foreground: var(--color-ivory-100);
+    --accent: var(--color-charcoal-800);
+    --accent-foreground: var(--color-ivory-100);
+    --gold: var(--color-gold-400);
+    --destructive: #d0684c;
+    --success: #6cae81;
+    --warning: #d4a94e;
+    --info: #7ba3c4;
+    --sidebar: #10201a;
+    --sidebar-foreground: var(--color-sage-300);
+    color-scheme: dark;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+:root[data-theme="dark"] {
+  --background: var(--color-charcoal-950);
+  --background-subtle: var(--color-charcoal-900);
+  --foreground: var(--color-ivory-100);
+  --muted: var(--color-charcoal-800);
+  --muted-foreground: var(--color-charcoal-300);
+  --card: var(--color-charcoal-900);
+  --card-foreground: var(--color-ivory-100);
+  --border: var(--color-charcoal-700);
+  --input: var(--color-charcoal-700);
+  --ring: var(--color-forest-400);
+  --primary: var(--color-forest-400);
+  --primary-foreground: var(--color-forest-950);
+  --primary-hover: var(--color-forest-300);
+  --secondary: var(--color-charcoal-800);
+  --secondary-foreground: var(--color-ivory-100);
+  --accent: var(--color-charcoal-800);
+  --accent-foreground: var(--color-ivory-100);
+  --gold: var(--color-gold-400);
+  --destructive: #d0684c;
+  --success: #6cae81;
+  --warning: #d4a94e;
+  --info: #7ba3c4;
+  --sidebar: #10201a;
+  --sidebar-foreground: var(--color-sage-300);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --radius-card: var(--radius);
 }
 
 body {
   margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+/* Thin, theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }

@@ -1,0 +1,48 @@
+@import "../../frontend/node_modules/tailwindcss/index.css";
+@import "../../frontend/node_modules/@fontsource-variable/inter/index.css";
+@import "../../frontend/node_modules/@fontsource-variable/fraunces/index.css";
+
+:root {
+  --background: #f7f4ec;
+  --foreground: #17211b;
+  --card: #fffdf8;
+  --card-foreground: #17211b;
+  --primary: #1f513b;
+  --primary-foreground: #f8f6f1;
+  --muted: #ece6d8;
+  --muted-foreground: #556159;
+  --border: #ddd5c4;
+  --accent: #b86b2b;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.himalayan-hero {
+  background:
+    linear-gradient(135deg, rgba(16, 33, 25, 0.86), rgba(24, 48, 37, 0.72)),
+    url("/himalaya.png") center/cover no-repeat;
+}

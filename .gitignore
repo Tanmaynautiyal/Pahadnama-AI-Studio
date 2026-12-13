@@ -13,7 +13,9 @@ backend/venv/
 
 # Node
 node_modules/
+dist/
 frontend/dist/
+website/dist/
 *.tsbuildinfo
 
 # Environment / secrets
@@ -21,6 +23,15 @@ frontend/dist/
 .env.local
 .env.*.local
 backend/.env
+.studio-local/
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+*service-account*.json
+*.db
+*.sqlite
 
 # Logs
 *.log
